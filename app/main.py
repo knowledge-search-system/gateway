@@ -12,7 +12,7 @@ from app.config import Settings
 from app.errors import register_exception_handlers
 from app.grpc_gen.documentprocessor.v1.document_processor_pb2_grpc import DocumentServiceStub
 from app.grpc_gen.searchengine.v1.search_engine_pb2_grpc import SearchServiceStub
-from app.routers import health
+from app.routers import documents, health, ml, search
 
 
 def _grpc_channel(addr: str, settings: Settings) -> grpc.aio.Channel:
@@ -48,6 +48,9 @@ def create_app() -> FastAPI:
     app = FastAPI(title="gateway", lifespan=lifespan)
     register_exception_handlers(app)
     app.include_router(health.router)
+    app.include_router(documents.router)
+    app.include_router(search.router)
+    app.include_router(ml.router)
     return app
 
 
